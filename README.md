@@ -1,5 +1,9 @@
 # Provenance-Preserving Data Acquisition
 
+Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
+
+[Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+
 **Acquire source material and produce observations while preserving source identity, extraction lineage, and explicit missingness.**
 
 Provenance-Preserving Data Acquisition is the source acquisition component in

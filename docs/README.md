@@ -1,5 +1,8 @@
 # Provenance-Preserving Data Acquisition documentation
 
+For the current public component inventory and integration boundaries, see the
+[Notation Systems stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) and [this component's role](STACK_ROLE.md).
+
 This repository acquires source material and produces observations with source
 identity, extraction lineage, and explicit missingness. It is the acquisition
 component of Notation Systems' computational instrumentation stack.
