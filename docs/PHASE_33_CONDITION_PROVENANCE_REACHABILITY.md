@@ -246,25 +246,3 @@ binding constraint.** Every source-specific admissibility gap this project has e
 except this one, and this one is structural rather than source-specific: it blocks any
 future graph-reachable source, not just NOAA, from ever satisfying `conditions` under
 the current representation.
-
-## Next executable frontier
-
-**Design and evaluate a hashable representation for `conditions`** — the smallest shared
-extension that would let a Mapping-shaped condition coexist with
-`materials.analysis`'s hashing requirement, without modifying the vendored analysis
-module or weakening `no_context_free_property`. This is squarely a shared-substrate
-design question (per §11, deliberately not decided here): candidates include a frozen,
-hashable mapping type in `science/` that still satisfies `isinstance(x, Mapping)`, or a
-canonical-ordering tuple-of-pairs representation with its own accessor helpers. Either
-choice needs to be evaluated against every existing consumer of `Observation.content`
-before being adopted, which is exactly the kind of decision this phase's own scope
-excluded.
-
----
-
-*Halts here per the stop condition: swept every source, reconsidered every prior
-classification without reversing any without evidence, found one genuine condition and
-one genuine structural incompatibility, implemented the wiring, measured it break real
-behavior, reverted it, documented precisely, tested, committed and pushed. Neither gate
-was weakened, no condition was fabricated, and no new ontology was implemented on this
-phase's own initiative.*

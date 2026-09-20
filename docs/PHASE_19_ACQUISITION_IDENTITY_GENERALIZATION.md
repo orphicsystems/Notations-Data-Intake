@@ -1,8 +1,5 @@
 # Phase S — Acquisition Identity Generalization Audit + Build
 
-*(Repository phases are lettered; the prompt labels this "Phase 19". Continues
-from Phase R — `docs/PHASE_18_NOAA_ARTIFACT_IDENTITY.md` — at `21b7321`.)*
-
 ## Decision (§14): **B — the failure mode recurred**
 
 A second, independent adapter exhibited the identical defect, and it was
@@ -336,25 +333,3 @@ Production change: **one adapter**, 41 insertions / 8 deletions, mostly docstrin
    untouched.
 
 ---
-
-## 12. Next frontier
-
-Chosen from this phase's evidence, as §18 requires:
-
-- **A structurally different real source** — six adapters is a small sample, and
-  limitation 3 means the invariant's generality is still partly assumed. A source
-  with a genuinely different identity shape (paged APIs, content-addressed
-  sources, sources with no stable object identity) would test it hardest.
-- **Time-series semantics** — unchanged from Phase Q: the comparison machinery
-  answers "do these agree?", nothing answers "how does this evolve?". Not on the
-  deferred list.
-
-**Expected information gain remains deferred**, and §18 explicitly forbids
-proceeding into it merely because this phase completed.
-
----
-
-*Phase S halts here: audited, collision reproduced before any change, fixed
-source-specifically, run live against three real sources, a genuine test defect
-observed and repaired, invariants audited, validated, documented, committed and
-pushed.*

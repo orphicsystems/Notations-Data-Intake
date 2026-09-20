@@ -174,29 +174,6 @@ Two things the re-measure surfaced that the stale matrix could not:
   clause: the smallest DAQ extension that unblocks the highest-leverage workload, paired with
   the workload that consumes it.
 
-## The recommendation — reissued
-
-**`convolution_1d`, `daq_extension: none`.** DAQ's answer is gate A.
-
-The first issue recommended `fourier_transform_1d`. That is **withdrawn on completion, not on
-merit** — SCL built it, and recommending something that exists is not a decision.
-
-Applying the rule to SCL's own blocking requirements at `5447df3`, `convolution_1d` is the only
-in-scope candidate with zero blockers on either side. SCL states its DAQ requirement is
-satisfied wherever Fourier's is, because it shares the ordered-1d modality.
-
-**This is a weaker recommendation than the first, and the report should say so.** The
-generality-falsification argument that selected a transform has been partly *spent*: the
-substrate had been exercised by one kernel family, now by two, and convolution is adjacent to
-the transform rather than orthogonal to it — it can even be implemented *through* it via the
-convolution theorem. It is recommended because it is what the rule admits, not because it is
-the most valuable thing to build.
-
-**The rule's answer and the highest-value answer have come apart.** `least_squares` carries more
-leverage and DAQ cannot elect it alone: its blockers split across both repositories, which is
-exactly the shape the joint rule's second clause addresses. Framing that choice is DAQ's job;
-making it is not.
-
 ## Canonicalization — resolved by coordinated reissue
 
 The defect was a **class**, not the ISO-date bug I first reported: 6 of 20 scalars diverged
@@ -272,28 +249,6 @@ Nothing about the sequence was unusual — reconnaissance, exchange, canonicaliz
 decision record are all necessary. Their combined latency simply exceeded the build latency of the
 thing being gated. **A gate slower than the work it gates will be overtaken again**, and the second
 time will look exactly like the first.
-
-## The concurrent session
-
-This phase ran alongside another session on the same branch, and merged with it three times.
-Resolved on the merits each time, never by force-push:
-
-- **Their `daq_capabilities.yaml` was taken over mine**, because they vendored SCL's actual
-  `canonical_yaml.py` byte-identically and verified fixture agreement — what §2.1 requires and
-  what a self-authored serializer cannot establish. **My serializer and its test were deleted**;
-  two serializers would be the second system this project forbids.
-- **They kept a decision record where I had demoted mine to a proposal.** The proposal wins:
-  one party with read-only access to the other must not author a two-party decision. Their
-  `reissue:` block is kept — it records that the capability artifact gained measured content
-  after first issue, so the recorded digest stopped binding, caught by the same
-  hash-binding test. The proposal now carries the current digest
-  (`sha256:6e38c9cc…`), reissued rather than edited.
-- Their depth correction and mine converged on the same result: `represented_unenforced`,
-  enforced by `tests/test_recursive_lineage_depth.py`.
-
-The reissue is worth noting on its own: the binding guarantee **fired in anger**. An artifact
-changed, a recorded hash stopped matching its bytes, and the test that exists for exactly that
-caught it rather than the drift going unnoticed.
 
 ## Independent corroboration of the selection
 
@@ -430,14 +385,3 @@ remains `paper_only`.
 - Carried unchanged: `quarantine_repair`, `retraction_semantics`, `multi_writer.write_conflict`,
   `builder_check_lineage`, `attested_snapshot_identity`, `capabilities_5_to_9`, PID actuation
   authority.
-
-## Next executable frontier
-
-**Land the corrected §2.1 canonicalization rule in both repositories as one coordinated
-reissue** — strings always double-quoted, implicit typing forbidden, two-parser *typed*
-agreement as a required verification step — then re-emit both exchange artifacts, the agreement
-fixture, and every digest reference together, and write the joint decision record against the
-reissued digests where both can be verified against their origin repositories. This is a single
-change with a known blast radius, recorded in `architecture/canonicalization_defect.yaml`, and
-everything downstream of the exchange is blocked behind it: a proposal carrying digests that
-are about to change cannot become a decision until they have.

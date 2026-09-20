@@ -1,9 +1,5 @@
 # Phase O — State-Space Trajectory and Decision Dynamics
 
-*(This repository's phases are lettered A, B, C, … The task prompt labels this
-"Phase 15"; it is Phase O in the repository's own sequence, continuing from
-Phase N — `docs/PHASE_14_EXPERIMENTAL_STATE_LOOP.md` — at commit `5fe450a`.)*
-
 ---
 
 ## 0. Headline finding
@@ -430,40 +426,3 @@ No existing test was weakened, skipped, or deleted.
    no single "what changed across the whole state" object.
 
 ---
-
-## 15. Recommendation for Phase 16
-
-The honest reading of three consecutive "existing representation is sufficient"
-outcomes is that **the deterministic substrate this phase sequence set out to
-establish is now demonstrably complete**. The stop condition's full cycle runs,
-deterministically, over DAF's durable pool, with every epistemic boundary intact.
-
-That makes the next decision a genuine fork, and it should be taken deliberately
-rather than by default:
-
-- **(a) Fill the expected-information-gain seam.** This is the single named
-  capability the architecture structurally lacks, and it is the precondition for
-  everything in section 22's deferred list (Bayesian experimental design, active
-  learning, acquisition optimization). It is also the largest commitment: it
-  requires a genuine model of what an experiment would teach, which is where the
-  deferred mechanisms actually begin.
-- **(b) Build a genuinely experiment-shaped DAF source.** Carried forward
-  unresolved from Phases M and N. Until one exists, every scientific trajectory in
-  this repository runs on fixtures, and limitation 1 above cannot be retired.
-- **(c) Stop extending and consolidate.** The vendored system is internally at
-  Phase ~101 and the DAF-side sequence has spent three phases rediscovering its
-  existing layers. A deliberate reconciliation — mapping what SCOUT already
-  provides against what DAF phases still assume is missing — would likely prevent
-  a fourth.
-
-Recommendation: **(c) first, then (a).** (c) is cheap and would have saved most of
-this phase's audit cost had it been done earlier; (a) is the real scientific
-frontier, and is better entered with an accurate map of what already exists.
-
-Note that (a) crosses directly into section 22's deferred list. It should not be
-started without an explicit decision that the deferral has ended.
-
----
-
-*Phase O halts here per its stop condition: implemented, tested, documented,
-committed, and pushed. It does not proceed into Phase 16.*

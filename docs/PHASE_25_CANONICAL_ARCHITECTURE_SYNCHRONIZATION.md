@@ -435,27 +435,3 @@ run. No bypass flag exists; no bulk auto-classification path exists.
   orphaning scientific state.
 
 ---
-
-## 11. Next executable frontier
-
-The generator path is now mechanically reliable, which is the condition §27 sets
-before domain expansion. The next concrete step is **not** chemistry ontology:
-
-1. **`execution_recorded` is `absent`, and it is the one universal invariant the
-   briefs name that this repository does not have in any form.** There is no
-   execution-record type, so `retrieval_execution -> validation` is the only edge
-   in the control loop with nothing behind it. Every downstream requirement —
-   agent retention, canary provenance, computed-result method blocks — needs it
-   first.
-2. **Quarantine.** `ScoutAdmissionFailure` already retains the stage and errors of
-   every refused admission and returns them to the caller. It is one step from
-   §23's quarantine: what is missing is retention in a queryable, repairable form
-   and a per-invariant rejection rate. There is already no `--force` path, and
-   none should be added.
-3. **Then chemistry identity resolution**, which needs (1) before a computed
-   result can carry a method block that means anything.
-
----
-
-*Halts here per the stop condition: inspected, built, run, observed, fixed,
-audited, validated, documented, committed and pushed. Chemistry is not begun.*

@@ -1,8 +1,5 @@
 # Phase R — NOAA Artifact Identity Resolution
 
-*(Repository phases are lettered; the prompt labels this "Phase 18". Continues
-from Phase Q — `docs/PHASE_17_LIVE_SCIENTIFIC_OBSERVATION.md` — at `4a15afa`.)*
-
 ## Classification of the fix
 
 > **The fix is NOAA-specific.** One f-string in
@@ -303,22 +300,3 @@ that consumed its generator twice, and a blind `except Exception` replaced with
    untouched here.
 
 ---
-
-## 12. Next frontier
-
-Unchanged from Phase 17, with item (a) now resolved:
-
-- **A second, structurally different real source** — would test whether the
-  field-classification and locator-completeness discipline generalises or was
-  tuned to NOAA. Limitation 3 above is a concrete reason to want this.
-- **Time-series semantics** — the honest gap: the comparison machinery answers
-  "do these agree?", but nothing answers "how does this evolve?". Not on the
-  deferred list.
-
-**Expected information gain remains deferred** and untouched.
-
----
-
-*Phase R halts here: inspected, collision reproduced, smallest correction
-identified and implemented, tested, run live, defects fixed, invariants audited,
-validated, documented, committed and pushed.*

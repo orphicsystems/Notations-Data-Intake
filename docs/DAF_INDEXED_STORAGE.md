@@ -10,72 +10,6 @@ A–J ever produced.
 
 ---
 
-## Pre-implementation report
-
-### 1–4. Current implementation, duplication, layout, identity — confirmed against HEAD, not assumed from the Phase J report
-
-Re-read directly (not trusted from the report) before writing any code:
-`daf/storage/filesystem_store.py`, `durable_pool.py`, `artifact_store.py`,
-`serialization.py`; `daf/catalog/{source_catalog,plan_catalog,checkpoint,history}.py`;
-and, critically, the **vendored** `evidence/pool.py`, `evidence/types.py`,
-`scout/pipeline.py`. Three Phase J findings were reconfirmed exactly:
-
-- `scout.pipeline.run_scout` (vendored, unmodified) builds `Document` and
-  its one `Record` from the **identical** `raw_doc.content` string
-  (`make_document(..., raw_content=raw_doc.content, ...)` immediately
-  followed by `make_record(..., raw_content=raw_doc.content)`), and
-  `daf.storage.serialization`'s `document_to_dict`/`record_to_dict` both
-  wrote that string to disk verbatim — confirmed real, on-disk, 2x
-  duplication, not a transient in-memory artifact.
-- `ArtifactStore.list_versions`/`_locator_for` (`daf/storage/artifact_store.py`)
-  called `self._store.all_documents()`/`all_records()` — a full
-  `Path.glob("*.json")` + parse of **every** persisted Document/Record —
-  with no secondary index of any kind.
-- `DurablePool.restore`/`load_pool` (`daf/storage/durable_pool.py`) called
-  `_replay_into`, which loads **all eight** evidence categories in full
-  before returning — exactly what `daf.catalog.cli`'s `execute-plan`
-  triggers on every single invocation.
-
-One new fact, found only by reading the vendored `evidence/pool.py`
-directly: `EvidencePool.fingerprint()` hashes `sorted(self._sources)`,
-`sorted(self._documents)`, ..., `sorted(self._derived_groundings)` — the
-**sorted id keys** of its eight private dicts, never any object's actual
-content. This is what makes section 8 below possible at all.
-
-### 5–8. Proposed BlobStore boundary, SQLite schema, indexes, migration strategy
-
-See the "Design" section below — implemented exactly as proposed, no
-deviation discovered during implementation.
-
-### 9–10. Restart and fingerprint strategy
-
-Lazy hydration behind `EvidencePool`'s unchanged public contract, and an
-index-only `fingerprint()` override — both detailed below, both
-requiring zero changes to vendored `EvidencePool`.
-
-### 11–12. Crash-safety and backward-compatibility strategy
-
-Write ordering (blob → metadata → index, each independently atomic) and
-a dual-format read path (old inlined `raw_content`, new
-`content_hash`-referenced) — both detailed below.
-
-### 13. Expected complexity improvements
-
-`ArtifactStore.list_versions`/`find_by_content_hash`/`list_source_artifacts`:
-O(entire corpus) → O(indexed lookup + result size). `DurablePool.restore`
-+ ordinary `has_document`/`get_document` calls (the orchestrator's actual
-acquisition-time hot path): O(entire corpus) → O(1) per call, corpus-size-
-independent. `fingerprint()`: O(entire corpus, every object's content
-parsed) → O(id-list size only, zero content reads). All four claims are
-proven by dedicated tests, not asserted — see "Performance/complexity
-demonstration" below.
-
-**Code change justified?** Yes — Phase J's own five-point recommendation
-(BlobStore + SQLite index) is exactly what section 14 below implements,
-nothing beyond it.
-
----
-
 ## Design
 
 ```
@@ -463,23 +397,3 @@ finding) — matched, not refactored away.
   time remains this project's only demonstrated concurrency model,
   matching Phase J's own recommendation to defer that question to
   PostgreSQL only if a real multi-process-writer need appears).
-
-### 19. Recommended Phase L
-
-Per this task's own stop condition, this phase is complete: the
-filesystem remains canonical raw storage; SQLite provides durable,
-rebuildable metadata indexing; restart no longer blindly loads the
-entire historical corpus; artifact/version/content identity semantics
-are provably unchanged (fingerprint equivalence, all Phase A–J tests
-passing unmodified). Two reasonable directions for a future phase,
-consistent with Phase J's own deferred-items list: (a) an opt-in
-migration pass that rewrites pre-Phase-K directories into the
-deduplicated blob-referenced format, if the 2x-duplication savings are
-ever judged worth it at real scale; or (b) begin evaluating the DuckDB/
-Parquet analytical-projection layer Phase J scoped but explicitly
-deferred, now that the canonical+indexed storage layer underneath it is
-in place. PostgreSQL, S3/MinIO, Iceberg, Kafka, distributed storage/
-acquisition, GraphRAG, vector search, State-Space integration, FEP,
-information gain, active learning, Morpho, CUDA, zkVM, and execution
-provenance all remain untouched, per this phase's explicit stop
-condition.

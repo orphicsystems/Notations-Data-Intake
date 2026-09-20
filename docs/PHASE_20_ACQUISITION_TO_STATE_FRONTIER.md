@@ -1,9 +1,5 @@
 # Phase T — Acquisition-to-Scientific-State Frontier
 
-*(Repository phases are lettered; the prompt labels this "Phase 20". Continues
-from Phase S — `docs/PHASE_19_ACQUISITION_IDENTITY_GENERALIZATION.md` — at
-`1e43cbf`.)*
-
 ## The frontier, found by measurement
 
 Walking a real trajectory and reading **both** existing machineries at each state:
@@ -262,21 +258,3 @@ independent pools.
    paid to keep the independence assertion true.
 
 ---
-
-## 9. Relationship to future expected-information-gain machinery
-
-This phase built the object such machinery will consume, and nothing more. A
-future estimator would take an `InformationGap` — which already carries the state
-it belongs to, the candidate, the model's current uncertainty, and the evidence
-requirements — and produce the one field deliberately left `NOT_DETERMINABLE`.
-
-Everything needed to *pose* the question is now present and anchored. Nothing that
-would *answer* it has been added, and §19 explicitly forbids proceeding into that
-merely because this phase succeeded.
-
----
-
-*Phase T halts here: audited, frontier measured before building, minimal
-representation implemented, run, two genuine test errors observed and fixed, a
-real vendored-layer constraint discovered and pinned, invariants audited,
-validated, documented, committed and pushed.*

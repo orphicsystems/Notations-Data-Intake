@@ -48,7 +48,7 @@
       "line": 300
       "text": "**Bent: zero.** No vendored file modified. No extractor, gate, quarantine mechanism, or"
     - "document": "docs/PHASE_36_SCIENTIFIC_MODALITY_AND_SCL_INTERFACE.md"
-      "line": 399
+      "line": 354
       "text": "**Bent: zero.** `core_invariants_modified` remains 0. `generation_depth_bounded`'s *rule* is"
     - "document": "docs/PHASE_39_THE_REGISTER_AND_THE_FIRST_VERTICAL.md"
       "line": 170
@@ -70,7 +70,7 @@
 "extends": "core@1.0.0"
 "extends_join":
   "artifacts_declaring_a_different_core": []
-  "artifacts_declaring_the_core": 92
+  "artifacts_declaring_the_core": 91
   "counted_by": "parsing every YAML document, never by text search"
   "why_that_matters_here": "core.yaml recorded 26. Parsed, it is 32. A search for `extends: core@1.0.0` cannot see `\"extends\": \"core@1.0.0\"`, which is exactly what the shared canonical emitter writes -- so the artifacts invisible to the count were the canonically-emitted ones, the most carefully produced files in the pair."
 "joined_on":

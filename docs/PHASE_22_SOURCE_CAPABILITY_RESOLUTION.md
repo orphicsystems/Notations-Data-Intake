@@ -28,46 +28,6 @@ Selection stays explicit. Nothing auto-executes the first candidate.
 
 ---
 
-## 1. Pre-implementation audit
-
-Read at HEAD. Three findings decided the whole design.
-
-**`SourceDefinition.capabilities` already exists — and already means something
-else.** It is an *acquisition-mode* vocabulary (`"incremental"`, `"snapshot"`,
-`"read"`), and `daf/catalog/plan.py:116` reads it to decide whether incremental
-mode is supported. Overloading it with scientific meaning would silently change
-plan validation.
-
-**`SourceDefinition.configuration` is stored but never read by any logic.** It
-round-trips through `SourceCatalog` and is otherwise inert. Hiding capability
-declarations there would make them untyped, unvalidated, and indistinguishable
-from adapter configuration.
-
-**Nothing anywhere records scientific capability.** Phase 21's finding stands
-unchanged: no field records which subjects, properties, or conditioning contexts a
-source can supply.
-
-### Current source metadata, in full
-
-| Field | Meaning today | Usable for scientific capability? |
-|---|---|---|
-| `source_id`, `name`, `domain` | identity and labels | `domain` is a free-text label, not a vocabulary |
-| `adapter_id` | which adapter acquires it | mechanism, not capability |
-| `configuration` | free-form, **never read** | untyped bag — rejected |
-| `capabilities` | acquisition modes, **read by `plan.py`** | already taken — rejected |
-| `required_parameters` | the plan's parameter contract | acquisition vocabulary, not scientific |
-| `enabled` | catalog state | used by resolution, unchanged |
-
-### Two corrections to the brief
-
-- **`daf/catalog/source_registry.py` does not exist.** `SourceDefinition` and
-  `SourceRegistry` live in `daf/orchestration/source_registry.py`;
-  `daf/catalog/source_catalog.py` is the persisting subclass.
-- **`science/intent_execution.py` does not exist.** Phase 21 placed it at
-  `bridge/intent_execution.py`, precisely because it may name both sides.
-
----
-
 ## 2. Minimum capability representation
 
 ```python

@@ -265,13 +265,3 @@ measured-identical to the rejected plain-dict wiring for content that does have 
 - Carried unchanged: `quarantine_repair`, `retraction_semantics`,
   `multi_writer.write_conflict`, `builder_check_lineage`, `attested_snapshot_identity`,
   `capabilities_5_to_9`.
-
-## Next executable frontier
-
-No source-agnostic representation obstacle remains for Mapping-shaped conditions. The
-next frontier this project's own sequence of single-dimension resolutions points to is
-**NOAA's `MISSING_METHOD`** — whether any DAF-reachable source (NOAA or otherwise)
-genuinely documents per-reading instrument/method provenance the way USGS's
-`magnitude_type` did (Phase 31), which would require the same real-source reconnaissance
-discipline this phase and Phase 30/31/32/33 have each applied to their own dimension,
-not an assumption that "conditions now works, so method should too."

@@ -36,36 +36,6 @@ asserted separately in `test_acquisition_alone_never_moves_the_model_state`.
 
 ---
 
-## 1. Pre-implementation audit
-
-Read at HEAD before any code was written.
-
-| Question (§2) | Answer from the code |
-|---|---|
-| What does `AcquisitionIntent` contain? | `id`, `subject_natural_key`, `subject_kind`, `property`, `role`, `target_context` |
-| Enough to produce an `AcquisitionPlan`? | **No.** A plan needs `plan_id`, `source_id`, `parameters`; the intent has none of them, by design |
-| What cannot be translated automatically? | `source_id` and the adapter `parameters` |
-| Can a `source_id` be selected from existing information? | **No.** `SourceDefinition` is `source_id, name, domain, adapter_id, configuration, capabilities, required_parameters, enabled` — **no metadata about which subjects or properties a source supplies.** Nothing anywhere can answer "which source supplies `tensile_strength` for `formulation-f1`?" |
-| Can `target_context` go into `parameters` without loss? | **Only where the source declares the parameter.** `required_parameters` is the contract |
-| Can an intent represent a source choice? | No — it is a scientific requirement only |
-| What belongs to the caller/application layer? | Source selection, and the context→parameter correspondence |
-
-**The decisive finding:** autonomous source selection is impossible without
-inventing metadata, which §15 forbids. The source is therefore a **caller
-decision**, exactly as §3 prescribes.
-
-### What already existed and was deliberately not duplicated
-
-`daf.catalog.plan.validate_plan` — already called inside `execute_plan` — checks
-**unknown source, disabled source, unknown adapter, disabled plan, and missing
-required parameters**. That covers §9's failure cases 2, 4 and part of 3 already.
-Re-checking any of it in the bridge would duplicate DAF orchestration logic (§6).
-
-So the bridge adds exactly **one** check — the one DAF cannot perform, because DAF
-never sees an intent.
-
----
-
 ## 2. Dependency direction
 
 ```

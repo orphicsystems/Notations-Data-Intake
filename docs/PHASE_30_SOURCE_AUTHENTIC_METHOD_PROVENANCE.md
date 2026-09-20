@@ -186,26 +186,3 @@ one test file and one architecture YAML).
 - Carried unchanged: `quarantine_repair`, `retraction_semantics`,
   `multi_writer.write_conflict`, `builder_check_lineage`, `attested_snapshot_identity`,
   `capabilities_5_to_9`, `unreachable_refusal_stages`.
-
-## Next executable frontier
-
-**Determine whether USGS's `magnitude_type` field can supply genuine method provenance,
-and what `quantity_is_typed` should require of a logarithmic magnitude scale before
-attempting to wire it.** Unlike EDGAR's form type, this is a real candidate, evidenced
-here rather than assumed: `daf/extractors/usgs_earthquakes.py` already carries
-`magnitude` (the quantity) and `magnitude_type` (e.g. `"mb"`, `"ml"`, `"mw"`) straight
-through from the source, and USGS magnitude-type codes name the *specific algorithm*
-used to compute magnitude from seismographic data — categorically a measurement method,
-not a document classification. It is recorded as `legitimate_method_provenance` in
-`architecture/method_provenance_reachability.yaml` and **deliberately not implemented
-here**: USGS content, like EDGAR's, has no `property`/`unit`/`conditions`/
-`uncertainty_kind` shape today, and reshaping it raises its own open question this phase
-does not answer — whether a Richter-style magnitude has a meaningful `unit` in the sense
-`quantity_is_typed` expects. That reconnaissance, not an implementation, is the next
-concrete step.
-
----
-
-*Halts here per the stop condition: inspected, measured, determined honestly, corrected
-a real error in the prior phase's report, documented, tested, committed and pushed. No
-gate was weakened, no method was fabricated, and no production code was touched.*

@@ -21,28 +21,6 @@ could never meet.)*
 
 ---
 
-## 1. Pre-implementation audit
-
-Searched the whole repository for `alias`, `synonym`, `canonical`, `normalize`,
-`vocabulary`, `concept`, `ontology`, `property name`, `subject kind`, `semantic
-equivalence` — across `daf/`, `science/`, `boundary/`, `bridge/`, `tests/`, **and**
-the vendored State-Space system.
-
-**There is no vocabulary, alias, canonical or normalization primitive anywhere.**
-What exists instead are repeated *refusals* to invent one:
-
-- `materials/program.py:68` — `Referent.kind` "has no controlled vocabulary
-  anywhere in the" system.
-- every DAF extractor docstring declines to assert a domain ontology
-  (`graph_dataset.py:11`, `noaa_water_level.py:4`, `usgs_earthquakes.py:4`,
-  `local_dataset.py:9`).
-- `materials/value.py:34` uses the word "synonyms" only to describe two of its own
-  internal constants.
-
-So there was nothing to reuse, and a new representation is justified.
-
----
-
 ## 2. Measured lexical divergence — and the honest result
 
 | Source | property | subject kinds | context keys |

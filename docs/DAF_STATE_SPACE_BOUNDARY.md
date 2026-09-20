@@ -43,67 +43,6 @@ function (`Prediction = G(state, candidate)`).
 
 ---
 
-## Pre-implementation report
-
-**Files inspected** (direct reads plus two parallel research passes,
-cited by file:line throughout this document): `daf/orchestration/*.py`,
-`daf/catalog/*.py`, `daf/storage/*.py`, `daf/adapters/*.py`,
-`daf/extractors/*.py`; vendored `evidence/types.py`, `evidence/identity.py`,
-`evidence/admission.py`, `evidence/pool.py`; `scout/pipeline.py`,
-`scout/interface.py`; `materials/model_state.py`, `materials/analysis.py`,
-`materials/results.py`, `materials/candidates.py`, `materials/decision.py`,
-`materials/value.py`, `materials/design.py`, `materials/information.py`;
-`core/canonical/{state,version,schema,delta,validation}.py`;
-`core/projection/project.py`; `morpho/compiler.py`; `experiment/session.py`,
-`experiment/step.py`; `retrieval/engine.py`, `retrieval/context.py`;
-`workbench/interaction.py`; relevant vendored tests
-(`tests/test_materials_consumer.py`, `tests/test_observation_semantics.py`)
-and vendored docs (`docs/ARCHITECTURE.md`, `docs/EXPERIMENT_ARCHITECTURE.md`,
-`docs/RETRIEVAL_ARCHITECTURE.md`).
-
-**Actual object flow**: `RawDocument` (DAF adapter) → `Source`/`Document`/
-`Record`/`Observation` (`scout.pipeline.run_scout`, vendored, admitted via
-`evidence.admission`) → `EvidencePool`/`DurablePool` (shared). From
-there, **two independent downstream consumers already exist in this
-codebase**, neither reachable through DAF: `materials.analysis.analyze`
-(read-only interpretation) and `materials.results.admit_experimental_result`
-+ `materials.model_state.update` (a second, DAF-independent evidence
-producer feeding `ModelState`). See sections 6–8 for exact traces.
-
-**Identity findings**: eight distinct content-addressed identities exist
-across the two chains (`Document.id`, `Record.id`, `Observation.id`,
-`ModelState.id`, `core.canonical.Version.id`, plus DAF's own derived
-`artifact_id`/`content_hash`/`MetadataIndex` rows) — no accidental
-conflation found; see section 9's full table.
-
-**Temporal findings**: at least six distinct timestamp/temporal
-concepts exist, deliberately kept separate; see section 10.
-
-**Provenance findings**: acquisition provenance (DAF checkpoints/
-artifact history), evidence provenance (`evidence.provenance.ancestry_of`,
-consumed by `materials.analysis`), and scientific derivation
-(`DerivedValue.derived_from`) are three distinct, already-separated
-mechanisms. No execution ledger exists anywhere in this codebase, and
-none is proposed here.
-
-**Coupling findings**: DAF is coupled to `scout`/`evidence` only (by
-design, since Phase A). `materials`/`experiment`/`retrieval`/`workbench`
-are coupled to `evidence`/`scout` but not to DAF or `core.canonical`.
-`morpho` is coupled to `core.canonical`/`core.projection` but not to
-`evidence`/`materials`. No accidental coupling was found in either
-direction.
-
-**Boundary findings**: see sections 13–16.
-
-**Is implementation necessary this phase?** **No.** Every invariant this
-report can state is already true of the current code without any
-change. No concrete code defect was found that prevents an established
-invariant from being represented (see section 18's per-invariant
-verdicts). Per the task's own section 19 gate, no implementation is
-justified, and none is proposed.
-
----
-
 ## 1. Current DAF architecture
 
 DAF owns exactly: acquisition (`daf/adapters/`, `daf/extractors/`,
@@ -497,58 +436,6 @@ already exists and is already correctly separated from DAF. If it means
 something else not yet present in this codebase, that thing does not
 exist yet and this report makes no claim about it.
 
-## 14. Future Morpho attachment point
-
-**Already wired, but to the OTHER chain.** `morpho.compiler.compile_morpho(
-projected: ProjectedState, config) -> MorphoDocument` already consumes
-`core.projection.project.project_state`'s output, which itself is a pure
-projection of `core.canonical.Version`. Morpho's real attachment point —
-already implemented — is downstream of `CanonicalState`/`Version`, not
-downstream of `ModelState`/`Observation`. If a future phase wanted
-Morpho to visualize/compile something derived from acquired evidence or
-model state, that would require a NEW bridge from
-`materials.ModelState`/`Observation` into a `CanonicalState`-shaped
-representation first (since `core.canonical` has no evidence-awareness
-at all today) — a nontrivial design question this phase does not
-attempt to answer, consistent with "Do NOT implement Morpho integration"
-and "Only determine where Morpho would conceptually attach."
-
-## 15. Future GraphRAG/vector attachment point
-
-No graph/vector projection exists in this codebase today (confirmed:
-`evidence.trust_graph.build_trust_graph` exists and is used by
-`scout.pipeline`/`retrieval.engine` for retrieval-quality metrics —
-connectivity, bridge potential — but this is NOT a general-purpose graph
-database or GraphRAG layer; it's a small, purpose-built trust-scoring
-structure over `Referent`/`ClaimedRelationship`). Per Phase J's own
-storage-architecture conclusion (reaffirmed here): any future graph/
-vector/search projection must be built by READING from
-`EvidencePool`/`FilesystemEvidenceStore`/`MetadataIndex` (canonical) and
-producing a derived, rebuildable index — never a second authority. The
-correct seam is exactly where `materials.analysis`/`retrieval.engine`
-already sit today: read-only consumers of the pool, one layer above
-DAF's own storage, with no write path back into canonical evidence
-except through the existing `evidence.admission` gate.
-
-## 16. Future State-Space Transformer interface
-
-No class named `Transformer`/`StateSpaceTransformer` exists in this
-codebase (confirmed by direct grep). The role that name implies is
-already implemented as `materials.model_state.predict(state, candidate)
--> Prediction` — a pure function needing only a `ModelState` and an
-`ActionCandidate`, with **zero dependency on DAF, `EvidencePool`, or how
-the underlying evidence was acquired** (confirmed: `predict`'s signature
-takes no pool, no Document, no Record — only `state: ModelState`). This
-already satisfies invariant I2 below. The minimal future interface, IF
-DAF-acquired evidence is ever meant to feed this: a function of shape
-`Observation -> Optional[Sample-ready value]` (i.e., something that knows
-how to read `observation.content` for a GIVEN extraction method and
-produce the `value`/context `materials.model_state.update` expects) —
-this is a content-shape adapter, not a DAF change and not a
-`materials`/vendored change; it would live wherever the caller wiring
-DAF's pool into `materials.model_state.update` lives, outside both
-codebases. Not proposed or built here.
-
 ## 17. Dependency matrix
 
 | | may depend on | may read | may write | may construct | must not depend on |
@@ -612,25 +499,3 @@ anything.
   (`materials.model_state.update` IS the resolver) or genuinely absent
   by design (no code connects the two chains, and none should be added
   without a real, motivating case).
-
-## 20. Recommendation for the next phase
-
-This phase's stop condition is met: the architecture can now answer,
-precisely and from code, what DAF owns, what SCOUT owns, what
-constitutes scientific evidence, what constitutes Canonical State, what
-constitutes ModelState, what crosses each boundary, which identities and
-timestamps belong to which layer, and which representations are
-authoritative versus projections (sections 1–17 above). No code defect
-was found that prevents any established invariant from being
-represented, so per the task's own gate, nothing was implemented.
-
-A reasonable next phase, if this reconciliation is acted on, would
-address the one concrete, code-grounded gap section 19 identifies: a
-small, deliberate empirical proof that a DAF-populated `DurablePool` can
-be handed directly to `materials.analysis.analyze` and (for a source
-whose extractor is adjusted to emit a `"value"`-shaped `Observation.content`)
-`materials.model_state.update`, without any change to either DAF's or
-`materials`'s existing public interfaces. That is a validation exercise,
-not a new abstraction — consistent with every "reconciliation before
-industrialization" phase this project has followed since Phase F. Per
-this phase's own explicit stop condition, no such work is begun here.

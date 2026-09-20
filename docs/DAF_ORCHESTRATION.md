@@ -7,54 +7,6 @@ domain-agnostic orchestrator, and a genuine two-source vertical slice.
 
 ---
 
-## Pre-implementation report
-
-1. **Existing acquisition architecture**: `daf.vertical_slice.acquire_arxiv_papers`
-   — one hardcoded function wiring `ArxivSourceAdapter` + `ArxivExtractor`
-   + `run_scout`. No registry, no request/result types.
-2. **Existing adapter contract**: `scout.interface.SourceAdapter`/`Extractor`
-   Protocols (vendored, unmodified) — reused verbatim, not extended.
-3. **Existing persistence boundary**: Phase B's `DurablePool`/
-   `FilesystemEvidenceStore`/`ArtifactStore` — reused directly, unmodified
-   in their public contracts (one internal bug fixed — see below).
-4. **Proposed source registry**: `SourceDefinition{source_id, name, domain,
-   adapter_id, configuration, capabilities, enabled}` + `SourceRegistry`
-   — answers only "how to acquire," never "what it means scientifically."
-5. **Proposed acquisition request**: `AcquisitionRequest{source_id,
-   parameters, requested_at}` — an open `parameters` mapping, resolved
-   only by the adapter factory bound to that source's `adapter_id`.
-6. **Proposed orchestrator**: `AcquisitionOrchestrator(sources, adapters,
-   pool).run(request) -> AcquisitionResult` — selects, invokes, persists,
-   classifies failure, never admits directly.
-7. **Proposed result semantics**: `AcquisitionResult{source_id, outcome,
-   artifacts, admission_failures, error}`, `AcquisitionOutcome` ∈
-   {ACQUIRED, DUPLICATE, SOURCE_UNAVAILABLE, ADAPTER_FAILURE,
-   EXTRACTION_FAILURE, PERSISTENCE_FAILURE}.
-8. **Error/retry strategy**: classify by which stage raised (adapter
-   fetch vs. SCOUT/persistence), report rather than raise; no retry loop
-   built — nothing in the existing adapters has failure modes worth
-   automatically retrying yet (a missing id, a malformed file, a
-   disabled source are all deterministic, not transient).
-9. **Two-source vertical slice**: existing `ArxivSourceAdapter` (live
-   HTTP query API, XML) + new `LocalDatasetSourceAdapter` (static local
-   file, JSON) — a genuinely different acquisition pattern, both wired
-   through the same orchestrator.
-10. **Why no ontology changes**: `SourceDefinition.domain` is a free-form
-    label never branched on by the orchestrator (proven by an AST-level
-    test); `LocalDatasetExtractor` deliberately produces zero
-    entities/relations rather than inventing a generic "dataset_record"
-    ontology.
-11. **Why no execution ledger**: "has this been acquired, what version
-    resulted" is answerable today via Phase B's `ArtifactStore.exists()`/
-    `list_versions()` — no new persistent record was needed or added.
-12. **Future scheduler compatibility**: `AcquisitionRequest` has zero
-    dependency on `retrieval`/`InquirySeam`/`materials` — a future
-    caller (e.g. an uncertainty-driven scheduler) only needs to construct
-    one and call `orchestrator.run(request)`; the orchestrator has no
-    reciprocal dependency on any such caller.
-
----
-
 ## A bug found and fixed along the way
 
 Phase C's repeated-acquisition tests immediately exposed a real defect in
@@ -253,13 +205,3 @@ modified.**
   adapter/extractor pair plus one `bindings.py` function and one
   `SourceDefinition` — no orchestrator change, which is the property
   this phase set out to prove.
-
-### 15. Recommended Phase D
-
-Per the task's own stop condition, this phase is complete: two sources,
-one registry, one orchestrator, one SCOUT admission path, one durable
-storage substrate, all tested. Any further DAF-side work (a third
-adapter, a real declarative schedule, retry policy) is a straightforward
-extension of what exists here. The information-gap/FEP-driven
-acquisition loop and the separate Rust/zkVM/Morpho/CUDA execution plane
-remain explicitly out of scope, as in Phase A/B.

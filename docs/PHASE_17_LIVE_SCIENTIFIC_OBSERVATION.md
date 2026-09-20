@@ -1,8 +1,5 @@
 # Phase Q — Live Scientific Observation Acquisition
 
-*(Repository phases are lettered; the prompt labels this "Phase 17". Continues
-from Phase P — `docs/PHASE_16_ACQUIRED_EVIDENCE_ANALYSIS.md` — at `1a9aae1`.)*
-
 ## Answer to the stop-condition question
 
 > **Can the DAF acquire real scientific observations and deliver them through the
@@ -384,26 +381,3 @@ untouched.
    fallback of convenience.
 
 ---
-
-## 14. Next genuine frontier
-
-The apparatus demonstrably ingests real scientific observations without corrupting
-their semantics. Three candidates, in the order I would take them:
-
-- **(a) Fix the locator collision** (§6). Small, concrete, fully specified above,
-  and it removes a real correctness hazard now demonstrated with real data.
-- **(b) A second, structurally different real source.** One source proves the path
-  works; two would test whether the field-classification discipline of §2–§3
-  generalises or was tuned to NOAA. USGS Water Services, if it returns.
-- **(c) Time-series semantics.** The honest gap §3/§10 identify: the comparison
-  machinery answers "do these agree?" but nothing answers "how does this evolve?".
-  This is a genuine scientific-representation question, and notably it is *not* on
-  the deferred list — unlike expected-information-gain.
-
-**Expected information gain remains deferred** and untouched, as §12 requires. It
-should not begin without an explicit decision that the deferral has ended.
-
----
-
-*Phase Q halts here: investigated, selected, audited, implemented, run live,
-measured, defect found and pinned, validated, documented, committed and pushed.*

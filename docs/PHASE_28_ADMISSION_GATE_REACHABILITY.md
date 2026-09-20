@@ -272,22 +272,3 @@ under the current adapter set — the other four will report a rate of `None`/ab
 forever unless a new adapter, extractor, or (for `record`) a change to the vendored
 pipeline is introduced. That is now a documented, tested fact rather than an open
 question.
-
-## 20. Next executable frontier
-
-**Build the first model-backed extractor.** It is the one remaining unreachable gate
-whose closure requires no vendored-pipeline change and no speculative adapter: a real
-`extraction_method="model:..."` path with a genuinely omittable confidence is exactly
-the condition `MISSING_MODEL_CONFIDENCE` exists to catch, and Phase 22–24's vocabulary/
-capability work already establishes the pattern for adding a new interpretive layer
-without touching acquisition. It would close one of the two remaining ADAPTER_UNREACHABLE
-terminal-adjacent gates with a real capability rather than a synthetic one, and is the
-only remaining gate this repository could close without inventing an adapter behavior
-purely to trigger a refusal.
-
----
-
-*Halts here per the stop condition: inspected, traced, adversarially verified, one
-target disproved honestly, two real seams found and exercised, two prior claims
-corrected, measured, documented, committed and pushed. No gate was weakened, no
-identity was created, no failure was fabricated.*

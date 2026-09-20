@@ -8,56 +8,6 @@ A/B/C/D acquisition/persistence/orchestration/catalog contract.
 
 ---
 
-## Pre-implementation report
-
-1. **Existing acquisition semantics**: `AcquisitionRequest.parameters` is
-   an opaque, adapter-defined mapping; no source currently accepts a
-   "resume from here" parameter.
-2. **Existing adapter capabilities**: `ArxivSourceAdapter` fetches an
-   explicit id list (snapshot-by-identifier); `LocalDatasetSourceAdapter`
-   reads an entire file every run (whole-file snapshot). **Neither has
-   any cursor/pagination concept.**
-3. **Snapshot/incremental distinction**: confirmed genuinely absent from
-   the existing adapters — not merely undocumented. Per the task's own
-   allowance, one new, clearly-labeled deterministic local adapter
-   (`daf.adapters.incremental_dataset`) was added specifically to
-   demonstrate real cursor semantics, rather than inventing incremental
-   behavior against a real external API.
-4. **Proposed checkpoint abstraction**: `AcquisitionCheckpoint{plan_id,
-   source_id, position: Optional[str], updated_at}` — `position` is
-   deliberately **opaque**; the checkpoint machinery itself never parses
-   or compares it. Only an `AdapterBinding.advance_position` callable
-   (adapter-specific, Phase E addition, default `None`) interprets it,
-   by inspecting `AcquiredArtifact.locator` (a new field on the existing
-   Phase C `AcquiredArtifact`).
-5. **Checkpoint ownership**: DAF acquisition infrastructure
-   (`daf.catalog.checkpoint`), not evidence, not `EvidencePool`, not any
-   future State-Space concept — a checkpoint means "the apparatus
-   progressed to here," nothing about scientific meaning.
-6. **Persistence ordering**: artifacts are durably persisted (via the
-   unmodified `run_scout`, inside `AcquisitionOrchestrator.run`) BEFORE
-   the checkpoint is advanced, and only when the outcome is `ACQUIRED`
-   or `DUPLICATE`.
-7. **Proposed scheduler**: `daf.scheduling.due.{is_due, due_plans,
-   run_due_plans}` — pure functions of `(plan, checkpoint, now)`, no
-   daemon, no loop, `now` always caller-supplied.
-8. **Failure semantics**: source/adapter/extraction/persistence failures
-   never advance the checkpoint (verified by dedicated tests per
-   category); a checkpoint-persistence failure AFTER a successful
-   acquisition is reported distinctly via `CheckpointPersistenceError`
-   rather than silently swallowed or misreported as an acquisition
-   failure.
-9. **Restart semantics**: reuses Phase B's exact pattern
-   (`DurablePool.restore`) for evidence, plus the equally simple
-   `CheckpointStore` (a plain per-`plan_id` JSON file, last-write-wins,
-   atomic) for checkpoint state — no second persistence stack.
-10. **Why no distributed scheduler**: `run_due_plans` is a pure,
-    deterministic function; nothing in this phase needs concurrent
-    workers, a message queue, or cross-process coordination to prove the
-    required semantics.
-
----
-
 ## Design
 
 ```
@@ -281,14 +231,3 @@ passed, 0 failed, 0 files modified.**
 - `run_due_plans` executes due plans sequentially, not concurrently — no
   concurrency was required to prove the semantics, and this phase
   explicitly excludes distributed workers.
-
-### 15. Recommended Phase F
-
-Per the task's own stop condition, this phase is complete: source → plan
-→ checkpoint → acquire → SCOUT → persist → advance checkpoint → wait →
-resume, across two genuinely different acquisition semantics, all
-tested. A real Phase F scheduler daemon would call `run_due_plans` on a
-timer (still no new abstraction needed here — the interface is already
-daemon-ready). The FEP/information-gap-driven `AcquisitionRequest`
-remains the next real architectural frontier and remains untouched, as
-does the separate Rust/zkVM/Morpho/CUDA execution plane.

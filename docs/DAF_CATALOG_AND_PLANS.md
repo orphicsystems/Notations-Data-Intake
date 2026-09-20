@@ -7,50 +7,6 @@ unmodified Phase A/B/C acquisition/persistence/orchestration contract.
 
 ---
 
-## Pre-implementation report
-
-1. **Current Phase C architecture**: `SourceRegistry`/`AdapterRegistry`
-   (in-memory only), `AcquisitionRequest`, `AcquisitionOrchestrator.run()`,
-   `AcquisitionResult`. `SourceDefinition` already had `{source_id, name,
-   domain, adapter_id, configuration, capabilities, enabled}`.
-2. **What already supports catalog behavior**: the whole shape —
-   `SourceRegistry.get`/`all_sources` is already the catalog's read
-   contract. Only durability and a declarative plan concept were missing.
-3. **Missing capability**: (a) persistence/reload for `SourceDefinition`,
-   (b) a persistable `AcquisitionPlan` distinct from the ephemeral
-   `AcquisitionRequest`, (c) deterministic validation, (d) a declared
-   "required parameters" concept for validation to check against, (e) a
-   minimal operator CLI.
-4. **Proposed `SourceCatalog`**: `SourceCatalog(SourceRegistry)` — same
-   relationship as `DurablePool(EvidencePool)` — persists each
-   `SourceDefinition` as one "last write wins" JSON file per `source_id`.
-   Deliberately NOT content-addressed like Phase B's evidence store:
-   catalog entries are operator-declared, legitimately mutable
-   configuration, never scientific evidence.
-5. **Proposed `AcquisitionPlan`**: `{plan_id, source_id, parameters,
-   enabled, schedule}`, converted via `to_request(requested_at)` — never
-   replacing `AcquisitionRequest`.
-6. **Configuration strategy**: reused `SourceDefinition.configuration`
-   (source-level) and `AcquisitionPlan.parameters` (per-execution,
-   already the `AcquisitionRequest` shape). No secrets stored; no secret
-   abstraction existed to reuse, and none was built.
-7. **Validation strategy**: `validate_plan() -> Tuple[PlanValidationIssue, ...]`
-   — structural, non-raising, matching `evidence.admission`'s own
-   collect-issues discipline rather than raising exceptions for expected
-   problems.
-8. **Schedule representation**: `AcquisitionPlan.schedule: Optional[str]`
-   — free-form, declarative only, never interpreted or executed.
-9. **Why no scheduler**: nothing reads `schedule` automatically; every
-   execution in this phase is explicit (`orchestrator.run(plan.to_request(...))`,
-   called by a human or a script).
-10. **Why no execution ledger**: "what versions exist for an artifact" is
-    answered by `daf.catalog.history`, a thin derived wrapper over Phase
-    B's `ArtifactStore` — no new persistent record.
-11. **Expected Phase E boundary**: a real scheduler reading `schedule`
-    and calling `execute-plan` on a cadence; still out of scope here.
-
----
-
 ## Design
 
 ```
@@ -219,14 +175,3 @@ failed, 0 files modified.**
   is a Python API action; adding CLI verbs for it would be
   straightforward but wasn't required to prove the phase's success
   criterion.
-
-### 14. Recommended Phase E
-
-Per the task's own stop condition, this phase is complete: register →
-persist → plan → validate → execute → orchestrator → SCOUT → DurablePool
-→ ArtifactStore, all tested, reproducing identical acquisition intent
-deterministically. A real Phase E scheduler would read `AcquisitionPlan.schedule`
-and call `execute-plan` on a cadence — still explicitly out of scope, as
-is any FEP/information-gain-driven acquisition request targeting a
-registered plan/source (which this phase's `AcquisitionRequest`/`AcquisitionPlan`
-shapes remain deliberately ready to receive, without depending on it).

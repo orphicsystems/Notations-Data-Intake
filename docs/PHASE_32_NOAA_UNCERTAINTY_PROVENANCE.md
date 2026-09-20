@@ -238,23 +238,3 @@ fails on `{conditions, uncertainty}` and NOAA fails on `{conditions, method}` �
 code common to both is `MISSING_CONDITIONS`, and no source examined so far has ever
 supplied a field this project judged to be a genuine measurement condition rather than
 event identity or revision/QC metadata.
-
-## Next executable frontier
-
-**Determine whether any DAF-reachable source provides a field that is genuinely a
-measurement condition** — as opposed to identity (which event/station/time this is) or
-revision/QC metadata (automatic-vs-reviewed, preliminary-vs-verified) — using the same
-reconnaissance-then-decide discipline this phase and Phase 30/31 applied. This is now
-the single gate standing between every examined source and canonical assertion, and,
-based on the pattern established across all three sources so far, it may turn out that
-none of this repository's current acquisition sources reports one — a negative result
-that would itself be a significant, honestly-earned finding.
-
----
-
-*Halts here per the stop condition: inspected, measured, resolved the one dimension in
-scope, verified independence from the two left untouched, disclosed the identity change
-and confirmed its safety empirically rather than by analogy, updated three pre-existing
-tests to the new reality rather than weakening them, documented, tested, committed and
-pushed. Neither gate was weakened, no uncertainty kind was fabricated, and USGS's Phase
-31 determination was not reopened.*

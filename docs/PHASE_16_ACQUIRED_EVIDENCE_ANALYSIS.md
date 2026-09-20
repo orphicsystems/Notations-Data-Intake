@@ -1,8 +1,5 @@
 # Phase P — Reconciliation, and Closing the Acquisition→Analysis Seam
 
-*(Repository phases are lettered; the prompt labels this "Phase 16". Continues
-from Phase O — `docs/PHASE_15_TRAJECTORY_AND_DECISION_DYNAMICS.md` — at `ce26ff9`.)*
-
 This phase began as the reconciliation Phase O recommended, and did **not** stop
 there: the reconciliation identified a concrete, code-grounded, under-composed
 capability with fully established semantics, so it was built, run, measured,
@@ -254,23 +251,3 @@ new `id`-stripping applies only to the new `graph-dataset` adapter id.
 5. **Expected information gain remains `NOT_DETERMINABLE`.** Untouched by design.
 
 ---
-
-## 9. Recommendation for the next phase
-
-The acquisition→analysis seam is now closed and regression-locked. The two honest
-remaining frontiers are unchanged in substance but now better positioned:
-
-- **(a) A real declared-structure source.** Limitation 1 is now a small step
-  rather than an architectural one: the transport exists, so this reduces to
-  finding a real dataset whose records identify their subjects. This is the
-  cheapest remaining increase in honesty.
-- **(b) Expected information gain.** Still the real scientific frontier, still
-  squarely inside Phase 15 §22's deferred list. It should not be started without
-  an explicit decision that the deferral has ended.
-
-Recommendation: **(a)**, then revisit (b) as a deliberate scope decision.
-
----
-
-*Phase P halts here: reconciled, built, run, measured, fixed, tested, documented,
-committed and pushed.*

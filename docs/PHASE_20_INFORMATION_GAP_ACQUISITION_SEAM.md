@@ -1,8 +1,5 @@
 # Phase T (completion) — Information Gap → Acquisition Seam
 
-*(Repository phases are lettered; the prompt labels this "Phase 20". Completes the
-work begun at `777ff4e`, continuing from `docs/PHASE_20_ACQUISITION_TO_STATE_FRONTIER.md`.)*
-
 ## Architecture
 
 ```

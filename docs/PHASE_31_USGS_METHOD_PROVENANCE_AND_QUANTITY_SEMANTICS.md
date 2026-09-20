@@ -252,24 +252,3 @@ this project has acquired.** NOAA (Phase 29, 240/240), and now USGS (3/3), both 
 `MISSING_UNCERTAINTY_KIND` — two structurally different sources, two different
 scientific domains, the same absence. Method and conditions vary source to source;
 uncertainty data has been absent from every real acquisition this project has ever run.
-
-## Next executable frontier
-
-**Determine whether any DAF-reachable source in this repository ever reports a
-magnitude/measurement uncertainty value at all**, before attempting to wire one.
-Concretely: inspect the full USGS FDSN event-detail schema (not just this repository's
-synthetic fixtures) for a genuine error field (e.g. `magError`, `magNst`), and
-separately inspect whether NOAA CO-OPS's `s` (sigma) field — already extracted and
-already excluded from this repository's admissibility wiring in Phase 29 for lack of an
-`uncertainty_kind` companion — could close *that* source's uncertainty gap the same way
-this phase closed USGS's method gap: by adding, not inventing. This is the same
-reconnaissance-then-decide discipline this phase and Phase 30 both applied, aimed at
-the one gate every acquired source has failed so far.
-
----
-
-*Halts here per the stop condition: inspected, measured, determined per-dimension
-rather than as one verdict, implemented the smallest additive extension the evidence
-supported, disclosed the identity change it caused, documented, tested, committed and
-pushed. Neither gate was weakened, no unit was fabricated, no scale identifier was
-treated as an SI unit, and EDGAR's determination was not reopened.*

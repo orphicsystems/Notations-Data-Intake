@@ -336,15 +336,3 @@ constructs its own content dict independently. That asymmetry — one choke poin
 seven independent construction sites on write — is what made Phase 34's fix look complete
 when it was half a fix, and it is the binding constraint on closing the representation for
 the substrate rather than for one source.
-
-## Next Executable Frontier
-
-**Determine whether a single generic write-side choke point exists in the DAF layer where
-all extractor output could be normalized before becoming `Observation.content`** — and if
-so, whether normalizing there is correct or whether it would silently reshape content a
-source deliberately declared. The candidate seam is the DAF orchestration boundary that
-hands an extractor to the vendored `run_scout`, since that is the one place every DAF
-acquisition passes through and the one place still above the unmodifiable substrate. It
-must be evaluated against every existing consumer and against the `Observation.id` of every
-shipped extractor before adoption — the same discipline Phase 34 applied to the read side,
-now applied to the write side it left undone.
