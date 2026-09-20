@@ -39,6 +39,19 @@ replaced by zeros. For matrix-bearing statuses, the adapter sets
 shape, symmetry and positive semidefiniteness. This preserves the distinction
 between source acquisition, admission evidence and numerical verification.
 
+The optional `telemetry` extension retains one channel's ordered temporal axis:
+`channel_id`, `sample_times`, `received_times`, `clock_mapping_ref`,
+`frame_mapping_ref`, `crosscov_policy`, and an explicit UTC `epoch`. Time arrays
+have one finite real value per component, expressed in seconds in the declared
+mapped timebase relative to the epoch. Mapping references identify retained
+declarations; this bridge does not resolve or authenticate them. The extension
+does not reorder samples, infer receipt order, resample, impute missing values,
+or validate PSD. Cross-covariance policy is explicitly `declared`,
+`declared_zero`, or `unknown`; none is inferred from the matrix. Downstream
+windowing and estimation must resolve mapping artifacts and verify consistency
+between this policy and the full covariance. Omission preserves legacy v1
+output and does not claim eligibility for temporal feature extraction.
+
 This is an acquisition-side projection boundary. Its presence and local tests
 do not establish a registered Computational Instrumentation Workbench adapter
 or an end-to-end workbench session integration.

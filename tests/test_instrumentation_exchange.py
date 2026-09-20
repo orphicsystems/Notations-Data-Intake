@@ -134,3 +134,60 @@ def test_unknown_admission_reference_cannot_establish_admission():
 def test_nonfinite_nested_frame_is_not_a_valid_wire_artifact():
     with pytest.raises(ValueError, match="finite JSON"):
         build(frame={"id": "frame:bad", "semantics": "feature", "metadata": {"x": float("nan")}})
+
+
+def telemetry(**overrides):
+    declaration = {
+        "channel_id": "channel:level",
+        "sample_times": [0.0, 1.0],
+        "received_times": [0.25, 1.25],
+        "clock_mapping_ref": "clock-map:local-to-utc:1",
+        "frame_mapping_ref": "frame-map:identity:1",
+        "crosscov_policy": "declared",
+        "epoch": "2026-09-20T12:00:00Z",
+    }
+    declaration.update(overrides)
+    return declaration
+
+
+def test_temporal_axis_is_additive_and_snapshotted_without_interpretation():
+    declaration = telemetry(sample_times=[1.0, 0.0])
+    artifact = build(telemetry=declaration)
+    assert artifact["telemetry"] == declaration
+    assert artifact["covariance"]["numerical_status"] == "unchecked"
+    declaration["sample_times"][0] = 99.0
+    assert artifact["telemetry"]["sample_times"] == [1.0, 0.0]
+    assert "telemetry" not in build()
+
+
+@pytest.mark.parametrize("field,value", [
+    ("sample_times", [0.0]),
+    ("received_times", "01"),
+    ("sample_times", [True, 1.0]),
+    ("sample_times", ["0", 1.0]),
+    ("received_times", [0.0, float("nan")]),
+    ("clock_mapping_ref", ""),
+    ("frame_mapping_ref", None),
+    ("epoch", "2026-09-20"),
+    ("epoch", "2026-02-30T00:00:00Z"),
+    ("crosscov_policy", "independent_by_default"),
+])
+def test_temporal_axis_refuses_ambiguous_or_coercive_metadata(field, value):
+    with pytest.raises(ValueError):
+        build(telemetry=telemetry(**{field: value}))
+
+
+def test_temporal_axis_cannot_omit_mapping_or_hide_extra_policy():
+    missing = telemetry()
+    del missing["clock_mapping_ref"]
+    with pytest.raises(ValueError, match="exactly"):
+        build(telemetry=missing)
+    with pytest.raises(ValueError, match="exactly"):
+        build(telemetry=telemetry(impute="zero"))
+
+
+def test_unknown_crosscovariance_is_preserved_for_downstream_refusal():
+    artifact = build(telemetry=telemetry(crosscov_policy="unknown"))
+    assert artifact["telemetry"]["crosscov_policy"] == "unknown"
+    # Transport does not manufacture a block diagonal or check numerical law.
+    assert artifact["covariance"]["matrix"] == [[0.04, 0.01], [0.01, 0.09]]

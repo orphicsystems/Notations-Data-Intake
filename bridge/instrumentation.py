@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import json
 import math
+import re
+from datetime import datetime
 from typing import Mapping, Sequence
 
 
@@ -65,6 +67,43 @@ def _frame_snapshot(frame: Mapping[str, object]) -> dict[str, object]:
         raise ValueError("frame must contain finite JSON data") from error
 
 
+def _telemetry_snapshot(value: Mapping[str, object], count: int) -> dict[str, object]:
+    """Retain a declared single-channel temporal axis, without interpreting it.
+
+    The consumer resolves the clock/frame mappings, orders or refuses samples,
+    and checks covariance numerics. This transport never repairs those values.
+    """
+    if not isinstance(value, Mapping):
+        raise ValueError("telemetry must be a mapping")
+    fields = {
+        "channel_id", "sample_times", "received_times", "clock_mapping_ref",
+        "frame_mapping_ref", "crosscov_policy", "epoch",
+    }
+    if set(value) != fields:
+        raise ValueError("telemetry must carry exactly the declared temporal-axis fields")
+    output: dict[str, object] = {
+        name: _text(value.get(name), f"telemetry.{name}")
+        for name in ("channel_id", "clock_mapping_ref", "frame_mapping_ref", "epoch")
+    }
+    epoch = str(output["epoch"])
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?Z", epoch):
+        raise ValueError("telemetry.epoch must be an explicit UTC instant")
+    try:
+        datetime.fromisoformat(epoch[:-1] + "+00:00")
+    except ValueError as error:
+        raise ValueError("telemetry.epoch must be a valid UTC instant") from error
+    for name in ("sample_times", "received_times"):
+        times = value.get(name)
+        if not isinstance(times, (list, tuple)) or len(times) != count:
+            raise ValueError(f"telemetry.{name} must follow component order and length")
+        output[name] = [_finite(item, f"telemetry.{name}[]") for item in times]
+    policy = _text(value.get("crosscov_policy"), "telemetry.crosscov_policy")
+    if policy not in {"declared", "declared_zero", "unknown"}:
+        raise ValueError("unsupported telemetry.crosscov_policy")
+    output["crosscov_policy"] = policy
+    return output
+
+
 def observation_batch_v1(
     *,
     batch_id: str,
@@ -80,6 +119,7 @@ def observation_batch_v1(
     source_artifact_refs: Sequence[str],
     admission_ref: str,
     calibration_refs: Sequence[str] = (),
+    telemetry: Mapping[str, object] | None = None,
 ) -> dict[str, object]:
     """Project declared numeric components into a v1 observation batch.
 
@@ -114,14 +154,16 @@ def observation_batch_v1(
     if len(set(names)) != len(names):
         raise ValueError("component names must be unique and ordered")
 
+    matrix: list[list[float | int]] | None
     if covariance_status in MATRIX_STATUSES:
         if covariance is None:
             raise ValueError(f"covariance is required when status is {covariance_status}")
         _sequence(covariance, "covariance")
-        matrix: list[list[float | int]] | None = []
+        matrix_rows: list[list[float | int]] = []
         for row in covariance:
             _sequence(row, "covariance row")
-            matrix.append([_finite(value, "covariance value") for value in row])
+            matrix_rows.append([_finite(value, "covariance value") for value in row])
+        matrix = matrix_rows
     elif covariance_status in EMPTY_STATUSES:
         if covariance is not None:
             raise ValueError(f"covariance must be absent when status is {covariance_status}")
@@ -131,7 +173,7 @@ def observation_batch_v1(
 
     wire_frame = _frame_snapshot(frame)
     calibration = _refs(calibration_refs, "calibration_refs", allow_empty=True)
-    return {
+    output: dict[str, object] = {
         "schema": OBSERVATION_SCHEMA,
         "batch_id": _text(batch_id, "batch_id"),
         "observed_at": _text(observed_at, "observed_at"),
@@ -156,3 +198,6 @@ def observation_batch_v1(
         "admission_status": "reference_only",
         "calibration_refs": calibration,
     }
+    if telemetry is not None:
+        output["telemetry"] = _telemetry_snapshot(telemetry, len(wire_components))
+    return output
