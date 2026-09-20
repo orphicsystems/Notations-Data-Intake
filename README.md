@@ -107,3 +107,7 @@ historical phase reports. Generated documents, shared exchange files, evidence
 fixtures, operation and schema identifiers, and recorded runtime pins retain
 their original identities. A repository rename does not reissue evidence or
 make a historical validation result a new test run.
+
+## License
+
+Copyright 2026 Bespoke Polymer Inc. Licensed under the [Apache License, Version 2.0](LICENSE).
