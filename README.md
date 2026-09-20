@@ -103,3 +103,10 @@ historical phase reports. Generated documents, shared exchange files, evidence
 fixtures, operation and schema identifiers, and recorded runtime pins retain
 their original identities. A repository rename does not reissue evidence or
 make a historical validation result a new test run.
+
+## License
+
+Original first-party material is proprietary; the root [LICENSE](LICENSE)
+grants no public license. [LICENSE-POLICY.md](LICENSE-POLICY.md) explains
+existing-license, vendor, shared-artifact and source-data exclusions.
+Third-party rights and any earlier license grants remain separate.
