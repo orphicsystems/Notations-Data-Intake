@@ -1,120 +1,105 @@
-# Data Acquisition Fabric
+# Provenance-Preserving Data Acquisition
 
-**An acquisition apparatus that refuses rather than guesses.**
+**Acquire source material and produce observations while preserving source identity, extraction lineage, and explicit missingness.**
 
-DAF takes real external scientific sources to content-addressed
-observations under a contract that will not let a number into the
-evidence pool without its warrant. It is one of the apparatuses of
-[Notation Systems](https://github.com/notationsystems), which builds and
-operates provenance-bearing computational corpora.
+Provenance-Preserving Data Acquisition is the source acquisition component in
+Notation Systems' computational instrumentation stack. It retains external
+artifacts, records their acquisition and extraction, and supplies observations
+through explicit evidence-admission contracts. Its implemented sources include
+scientific measurements and public records; the role is not limited to one
+scientific domain.
 
-The property that defines it: **provenance is part of a value's identity,
-not metadata beside it.** An observation's id is a hash over
-`(record_ids, extraction_method, content)`, and the source class lives
-*inside* content. So a fabricated fixture and an instrument measurement
-carrying the same number are different objects, and no consumer
-downstream — including one that never reads this README — can confuse
-them.
+The Python package remains `data-acquisition-fabric`, with imports under `daf`.
+The repository was previously named `Data-Acquisition-Channel`; older reports
+also use Data Acquisition Fabric, DAF, or DAQ. These retained names identify
+existing packages, contracts, and historical work, not additional components.
 
----
+## Implemented capabilities
 
-## What it does
+- **Source acquisition:** adapter bindings, a source registry, persisted source
+  and plan catalogs, acquisition orchestration, and an operator CLI. Included
+  adapters cover SEC EDGAR daily indexes, USGS earthquakes, and NOAA CO-OPS water
+  levels.
+- **Retention and retrieval:** content-addressed artifact bytes, durable
+  evidence storage, a local SQLite metadata index, and query interfaces.
+- **Repeatable acquisition:** snapshot and incremental plans, source-specific
+  opaque checkpoints, and deterministic due-plan scheduling.
+- **Scientific observation boundaries:** source vocabulary translation,
+  uncertainty and method provenance, structural absence, replicate pairing,
+  and aligned observation tables. Acquisition checks required presence;
+  scientific gates decide admissibility against their declared vocabularies.
+- **Evidence identity:** observations name their source records and extraction
+  method. Provenance contributes to content identity, so a fixture and an
+  instrument observation carrying the same number remain distinct objects.
+- **Instrument exchange:** `bridge.instrumentation.observation_batch_v1`
+  projects admitted components into `notation.instrument.observation-batch.v1`,
+  carrying ordered values, units, frame, observation and receipt times,
+  source-artifact references, admission reference, and calibration references.
+  Covariance numerics remain explicitly `unchecked` for the consuming
+  instrument to validate.
 
-Real sources go in. Nothing is defaulted, and a source that cannot state
-what the contract requires is refused rather than completed on its
-behalf.
+Adapters define acquisition granularity. Extractors translate source content;
+they do not fill missing scientific facts. Missing cells carry explicit absence
+reasons rather than numerical sentinels. Source artifacts, extraction products,
+admission outcomes, and downstream state retain separate identities.
 
-- **Adapters** fetch and decide granularity. One `RawDocument` per *run*,
-  never per report — a decision that cannot be made downstream, because
-  `run_scout` builds exactly one `Record` per document and an extractor
-  handed one record per report has no way to emit five.
-- **Extractors** translate a source's vocabulary into the content
-  vocabulary, and refuse what they cannot state honestly: a non-numeric
-  value, a missing uncertainty posture, an undeclared provenance.
-- **Science gates** judge admissibility — typed quantities, structural
-  absence, replicate pairing, aligned tables. Membership of a closed
-  vocabulary is theirs to decide; presence is the acquisition layer's.
-  The split is enforced, not observed.
-- **The evidence pool** holds content-addressed observations that name
-  the records they came from.
+## Responsibility in the instrumentation stack
 
-Absence is structural and never a value. A missing cell carries a reason
-from a closed vocabulary, and a sentinel encoding one is refused.
+The table describes component responsibilities. It does not imply a deployed
+connection to every repository; implemented acquisition interfaces and limits
+are described in the [architecture reference](docs/ARCHITECTURE_RECONNAISSANCE.md).
 
-## Layers, enforced by AST
+| Component | Responsibility |
+| --- | --- |
+| **Provenance-Preserving Data Acquisition** | Acquire and retain source material; produce provenance-bearing observations. |
+| [Evidence and State Management](https://github.com/giasonpooni/Evidence-and-State-Management) | Retain and govern evidence, versioned state, admission, review, and release. |
+| [Scientific Computation Runtime](https://github.com/giasonpooni/Scientific-Computation-Runtime) | Specify, dispatch, and record declared scientific computations. |
+| [Computational Instrumentation Workbench](https://github.com/giasonpooni/Computational-Instrumentation-Workbench) | Operate and inspect instruments through sessions, adapters, and replay. |
+| [Geospatial State Visualization](https://github.com/giasonpooni/Geospatial-State-Visualization) | Present geographic entities, routes, flows, and temporal states. |
+| [State Estimation Evaluation Testbed](https://github.com/giasonpooni/State-Estimation-Evaluation-Testbed) | Evaluate state reconstruction under declared observation degradation. |
+| [Constraint-Based State Reconciliation](https://github.com/giasonpooni/Constraint-Based-State-Reconciliation) | Reconcile estimates against declared constraints; specific methods and maturity belong to that repository. |
 
-```
-science/     -> materials, boundary
-boundary/    -> evidence
-bridge/      -> boundary, daf
-daf/         -> evidence ONLY
-epistemics/  -> evidence.identity.content_hash ONLY
-assertion/   -> daf, science
-instrument/  -> imports nothing of the product, and nothing imports it
-```
+This acquisition repository does not confer execution or state-promotion
+authority on an observation. Consumers must use explicit contracts to select,
+interpret, compute from, or admit retained evidence.
 
-These are checked by parsing the imports, not by convention. `daf`
-reaching into `science` to validate vocabulary membership is a real
-mistake that was made and caught.
+## Existing dependencies and enforced boundaries
 
-## Where it sits
+The repository vendors
+[scout-retrieval-agent](https://github.com/notationsystems/scout-retrieval-agent)
+read-only at `vendor/scout-retrieval-agent`. The git submodule pin is the
+referent of the retained architecture records; the repository rename does not
+change it. Existing exchange artifacts with
+[Scientific Compute Layer](https://github.com/notationsystems/scientific-compute-layer-scl-)
+have their own integrity and coordinated-reissue checks. The numerical compute
+layer and Scientific Computation Runtime have distinct responsibilities.
 
-| apparatus | role |
-|---|---|
-| [scout-retrieval-agent](https://github.com/notationsystems/scout-retrieval-agent) | **the core.** A canonical-state compiler pipeline. Vendored here read-only and never modified; the pin is the referent 55 records in `architecture/` declare. |
-| **data-acquisition-fabric** | this repository. Acquisition. |
-| [scientific-compute-layer](https://github.com/notationsystems/scientific-compute-layer-scl-) | the compute apparatus. Two artifacts are held byte-identically by both parties; editing either is a joint reissue, never one party's act. |
+Import-boundary tests enforce the separation between `daf`, `science`,
+`boundary`, `bridge`, `epistemics`, `assertion`, and the independent `instrument`
+checks. Acquisition does not reach into scientific vocabulary membership
+validation or mutate canonical scientific state directly.
 
-`architecture/ecosystem_census.yaml` records all six Notation Systems
-repositories, what each stands on, and which of them carry the ecosystem
-property — including the two that carry nothing on this machine, recorded
-as *undetermined* rather than guessed from their names.
+## Run and inspect
 
-## How it is built
-
-Every phase is a measurement, and the measurement can be wrong. What is
-not negotiable is that it is recorded either way.
-
-- **Pre-registration.** Predictions are pinned by digest and committed
-  *before* the thing they predict is fetched or run. When one turns out
-  wrong the result says so; the record is never edited to match.
-  Two of the last five were falsified, and they were the more useful half.
-- **Detector proofs.** Plant the defect a check claims to catch and watch
-  it fail. A check that has never failed is a check nobody has tested.
-- **Discriminating cases.** Name the state in which a test fails before
-  writing it. A test with no such state is decoration.
-- **Report, not edit.** DAF reports on another party's artifacts and
-  never modifies them.
-- **No clause is widened so a real document can pass.** If an anchor
-  cannot be admitted, that is the result.
-
-Findings that are defects get filed as classes, not incidents —
-`architecture/vacuous_evidence.yaml` names six, including the three times
-this repository produced a false green by piping a command to `tail` and
-reading the pipeline's exit code instead of the command's.
-
-## Anchors
-
-Five fixtures transcribed from three real published documents:
-
-- two GPC/SEC reports (EPA ChemView TSCA P-22-0051; a replicate export);
-- two sections of a 44-page GLP physico-chemical study retrieved from
-  regulations.gov.
-
-Each carries a provenance sidecar stating what its source **does not**
-contain. Where a document publishes statistics derived from its own
-values, the transcription is checked against them — on the GLP study the
-substrate recovered the laboratory's own two replicate groups and both
-published coefficients of variation without being given the aggregate.
-
-## Running it
+Use Python 3.10 or newer. The vendored dependency is required for the tests and
+runtime imports:
 
 ```bash
-python3 -m pytest tests/ -q                       # 1837 tests
-python3 -m mypy daf/ science/ boundary/ bridge/ epistemics/ assertion/ session/
+git clone --recurse-submodules https://github.com/giasonpooni/Provenance-Preserving-Data-Acquisition.git
+cd Provenance-Preserving-Data-Acquisition
+python3 -m pip install pytest mypy ruff pyyaml
+python3 -m pytest tests/ -q
+python3 -m mypy daf/ science/ boundary/ bridge/ epistemics/ session/ commerce/ tools/
 python3 architecture/exchange/build_invariant_register.py
 ```
 
-Read exit codes directly, never through a pipeline. `docs/PHASE_*.md`
-are the phase reports in order; `architecture/*.yaml` are the records
-they rest on, each bound to an enforcing test.
+Read command exit codes directly. Network-marked tests exercise external
+services and may skip when those services are unreachable. CI retains full git
+history because chronology checks verify that preregistrations precede the
+runs they judge.
+
+See the [documentation index](docs/README.md) for interface references and
+historical phase reports. Generated documents, shared exchange files, evidence
+fixtures, operation and schema identifiers, and recorded runtime pins retain
+their original identities. A repository rename does not reissue evidence or
+make a historical validation result a new test run.

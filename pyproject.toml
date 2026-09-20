@@ -1,7 +1,7 @@
 [project]
 name = "data-acquisition-fabric"
 version = "0.1.0"
-description = "Domain-agnostic acquisition and durability layer around the existing SCOUT evidence-admission contract."
+description = "Provenance-preserving source acquisition, extraction lineage, explicit missingness, and durable observations for computational instrumentation."
 requires-python = ">=3.10"
 dependencies = []
 

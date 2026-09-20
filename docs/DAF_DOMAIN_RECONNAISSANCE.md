@@ -1,4 +1,9 @@
-# Acquisition semantics reference
+# Provenance-Preserving Data Acquisition: semantics reference
+
+This reference describes the acquisition component of Notation Systems'
+computational instrumentation stack. `daf` remains its implementation package;
+see the [documentation index](README.md) for current naming and retained phase
+history.
 
 Source adapters and bindings define acquisition granularity, checkpoint movement and revision handling. The generic orchestrator preserves their artifacts and reports admission outcomes; it does not interpret a source's domain meaning.
 
