@@ -18,6 +18,32 @@ The repository was previously named `Data-Acquisition-Channel`; older reports
 also use Data Acquisition Fabric, DAF, or DAQ. These retained names identify
 existing packages, contracts, and historical work, not additional components.
 
+## Acquisition at a glance
+
+Solid arrows show the implemented local orchestration path. The SCOUT call is
+the existing extraction/admission write boundary; the orchestrator does not
+write observations directly.
+
+```mermaid
+flowchart TD
+    request["AcquisitionRequest"] --> registry{"Source and adapter available?"}
+    registry -->|Yes| fetch["Fetch source documents"]
+    registry -->|No| failure["Classified failure result"]
+    fetch -->|Documents| scout["SCOUT extraction and admission"]
+    fetch -->|Fetch failure| failure
+    scout -->|Persisted items| retained["Artifacts and observations"]
+    scout -->|Completed| result["AcquisitionResult"]
+    scout -->|Extraction or storage failure| failure
+    result --> acquired["ACQUIRED or DUPLICATE"]
+    result --> rejected["Named admission failures"]
+```
+
+A failure can leave earlier items retained: this path does not promise a
+cross-object rollback. Source evidence, extraction products and the acquisition
+outcome remain distinct; none is a downstream canonical-state promotion.
+See [the component diagrams](docs/STACK_ROLE.md#retention-and-exchange-diagrams)
+and [Diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
+
 ## Implemented capabilities
 
 - **Source acquisition:** adapter bindings, a source registry, persisted source
