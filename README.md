@@ -2,7 +2,7 @@
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
-[Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+[Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 **Acquire source material and produce observations while preserving source identity, extraction lineage, and explicit missingness.**
 
@@ -42,7 +42,7 @@ A failure can leave earlier items retained: this path does not promise a
 cross-object rollback. Source evidence, extraction products and the acquisition
 outcome remain distinct; none is a downstream canonical-state promotion.
 See [the component diagrams](docs/STACK_ROLE.md#retention-and-exchange-diagrams)
-and [Diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
+and [Diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## Implemented capabilities
 
@@ -84,14 +84,17 @@ are described in the [architecture reference](docs/ARCHITECTURE_RECONNAISSANCE.m
 | **Provenance-Preserving Data Acquisition** | Acquire and retain source material; produce provenance-bearing observations. |
 | [Evidence and State Management](https://github.com/giasonpooni/Evidence-and-State-Management) | Retain and govern evidence, versioned state, admission, review, and release. |
 | [Scientific Computation Runtime](https://github.com/giasonpooni/Scientific-Computation-Runtime) | Specify, dispatch, and record declared scientific computations. |
-| [Computational Instrumentation Workbench](https://github.com/giasonpooni/Computational-Instrumentation-Workbench) | Operate and inspect instruments through sessions, adapters, and replay. |
+| [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) | Operate and inspect instruments through the existing sessions, adapters, and replay. |
+| [Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler) | Separately maintained browser presentation and visualization project, formerly Payload Terminal V0; inspection does not confer acquisition, admission, or execution authority. |
 | [Geospatial State Visualization](https://github.com/giasonpooni/Geospatial-State-Visualization) | Present geographic entities, routes, flows, and temporal states. |
 | [State Estimation Evaluation Testbed](https://github.com/giasonpooni/State-Estimation-Evaluation-Testbed) | Evaluate state reconstruction under declared observation degradation. |
 | [Constraint-Based State Reconciliation](https://github.com/giasonpooni/Constraint-Based-State-Reconciliation) | Reconcile estimates against declared constraints; specific methods and maturity belong to that repository. |
 
 This acquisition repository does not confer execution or state-promotion
 authority on an observation. Consumers must use explicit contracts to select,
-interpret, compute from, or admit retained evidence.
+interpret, compute from, or admit retained evidence. The workbench's current
+project title is Notations Engineering Terminal; `ciw` remains its runtime and
+contract namespace, not a newly created component.
 
 ## Existing dependencies and enforced boundaries
 
