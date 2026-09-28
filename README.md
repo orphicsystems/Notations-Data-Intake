@@ -1,4 +1,26 @@
-# Provenance-Preserving Data Acquisition
+# Data Intake
+
+**Acquire source material while retaining provenance, extraction lineage and explicit missingness.**
+
+| NET micro-tool | Identity and scope |
+| --- | --- |
+| User-facing name | **Data Intake** |
+| Proposed NET operation | `data.acquire` |
+| Implementation repository | `Provenance-Preserving-Data-Acquisition` |
+| Existing provider | Provenance-Preserving Data Acquisition / PPDA |
+| Existing distribution and import | `data-acquisition-fabric`; `daf` |
+| Current boundary | Registered source adapters, artifact retention, extraction and declared observation-admission interfaces |
+
+`data.acquire` is the agreed NET-facing operation target, **not a newly installed
+command or permission to collect from arbitrary sources**. Existing operator
+interfaces and source-specific constraints below remain authoritative. Acquisition
+and extraction do not promote downstream canonical state or grant release rights.
+
+NET owns session composition and dispatch; this provider owns source acquisition.
+**Sensor Adapter** handles declared measurement-chain records and **State Ledger**
+handles governed retention, state and releases. Evidence, operation specifications,
+execution attempts and verification records remain distinct. Repository URLs,
+package imports, source pins, contracts and licensing terms are unchanged.
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
@@ -81,13 +103,13 @@ are described in the [architecture reference](docs/ARCHITECTURE_RECONNAISSANCE.m
 
 | Component | Responsibility |
 | --- | --- |
-| **Provenance-Preserving Data Acquisition** | Acquire and retain source material; produce provenance-bearing observations. |
-| [Evidence and State Management](https://github.com/giasonpooni/Evidence-and-State-Management) | Retain and govern evidence, versioned state, admission, review, and release. |
+| **Data Intake / Provenance-Preserving Data Acquisition** | Acquire and retain source material; produce provenance-bearing observations. |
+| [State Ledger / Evidence and State Management](https://github.com/giasonpooni/Evidence-and-State-Management) | Retain and govern evidence, versioned state, admission, review, and release. |
 | [Scientific Computation Runtime](https://github.com/giasonpooni/Scientific-Computation-Runtime) | Specify, dispatch, and record declared scientific computations. |
 | [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) | Operate and inspect instruments through the existing sessions, adapters, and replay. |
-| [Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler) | Separately maintained browser presentation and visualization project, formerly Payload Terminal V0; inspection does not confer acquisition, admission, or execution authority. |
+| [Frame Mapper / Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler) | Separately maintained browser presentation and visualization project, formerly Payload Terminal V0; inspection does not confer acquisition, admission, or execution authority. |
 | [Geospatial State Visualization](https://github.com/giasonpooni/Geospatial-State-Visualization) | Present geographic entities, routes, flows, and temporal states. |
-| [State Estimation Evaluation Testbed](https://github.com/giasonpooni/State-Estimation-Evaluation-Testbed) | Evaluate state reconstruction under declared observation degradation. |
+| [Estimator Bench / State Estimation Evaluation Testbed](https://github.com/giasonpooni/State-Estimation-Evaluation-Testbed) | Evaluate state reconstruction under declared observation degradation. |
 | [Constraint-Based State Reconciliation](https://github.com/giasonpooni/Constraint-Based-State-Reconciliation) | Reconcile estimates against declared constraints; specific methods and maturity belong to that repository. |
 
 This acquisition repository does not confer execution or state-promotion
