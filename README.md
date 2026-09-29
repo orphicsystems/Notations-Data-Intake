@@ -2,6 +2,14 @@
 
 **Acquire source material while retaining provenance, extraction lineage and explicit missingness.**
 
+## Notation Systems and this instrument
+
+**Notation Systems develops evidence-backed industrial intelligence and computational instrumentation, connecting domain expertise, observations and declared models to bounded, inspectable work.** Its industrial domains remain **PAYLOAD** (organizations, facilities, materials, shipments and networks, including Caravan), **LANDSHARK** (land/site, ownership/use and spatial constraints), and **TRADEWIND** (contracts, prices and exposure). PayloadOS/ESM retain governed industrial evidence/state responsibilities; Dossier Services packages scoped service outputs.
+
+PPDA owns source acquisition and extraction lineage. [Notations Systems Terminal (NET)](https://github.com/giasonpooni/Notations-Systems-Terminal) coordinates investigations and typed operations without absorbing this implementation. Existing NET / `net` / `ciw`, `daf`, source policies and recorded pins remain intact. Cartesian Graphics is the firm's games, graphics, physics and simulation label; 1792 is the initial game-production reference workload. Manufacturing, robotics, materials/chemistry, GIS/remote sensing, DSP and analytics are engineering workload families, not completed-adapter claims or additional public product rooms.
+
+The intended expertise-amplification path is **expert input → retained capture → reviewed specification → typed work → observed execution → verification → authorized integration/release**. Keep observations, attributed claims, oral accounts, heuristics, interpretations and uncertainty distinct. Acquisition and extraction do not authenticate every claim or promote industrial canonical state. A game interpretation retains game-owned authority. General free-form capture, dependency-aware rebuilds and secured agent workers remain development targets; logical containers and MCP interfaces are not OS isolation. Specialist contracts, licences and the implementation limits below remain unchanged. Evaluate accepted useful work against human effort, cost, rework and domain-specific validation.
+
 | NET micro-tool | Identity and scope |
 | --- | --- |
 | User-facing name | **Data Intake** |
@@ -114,9 +122,9 @@ are described in the [architecture reference](docs/ARCHITECTURE_RECONNAISSANCE.m
 
 This acquisition repository does not confer execution or state-promotion
 authority on an observation. Consumers must use explicit contracts to select,
-interpret, compute from, or admit retained evidence. The workbench's current
-project title is Notations Engineering Terminal; `ciw` remains its runtime and
-contract namespace, not a newly created component.
+interpret, compute from, or admit retained evidence. The workbench is now
+Notations Systems Terminal; `ciw` remains its runtime and contract namespace,
+not a newly created component. Older navigation titles above retain historical context.
 
 ## Existing dependencies and enforced boundaries
 
