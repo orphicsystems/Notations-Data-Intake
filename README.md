@@ -40,6 +40,25 @@ The repository was previously named `Data-Acquisition-Channel`; older reports
 also use Data Acquisition Fabric, DAF, or DAQ. These retained names identify
 existing packages, contracts, and historical work, not additional components.
 
+## Organization
+
+**Notation Systems Inc.** is the parent organization.
+
+| Operating division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics and interactive worlds; replaces the Cartesian Graphics studio label. |
+| **Notations Manufacturing** | Industrial design, materials, manufacturing and production systems. |
+| **Notations Laboratories** | Research, scientific computing, simulation and experimental validation. |
+
+Data Intake is shared acquisition infrastructure across these divisions.
+It retains source artifacts and extraction lineage through the existing
+source-specific interfaces and admission contracts.
+
+Evidence, operation, execution and verification identities remain separate.
+Game and simulation state do not acquire industrial evidence or canonical-state
+authority through shared tooling. Cross-division handoffs use explicit contracts
+and the existing admission, execution and release boundaries.
+
 ## Acquisition at a glance
 
 Solid arrows show the implemented local orchestration path. The SCOUT call is
