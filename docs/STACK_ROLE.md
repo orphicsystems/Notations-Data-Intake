@@ -2,7 +2,7 @@
 
 Notation Systems Inc. is a scientific computing and systems engineering company developing computational instruments, software and interactive environments for understanding and building physical and virtual systems.
 The shared development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation and execution. This component contributes through the current boundary below; the expanded company scope does not imply new implemented capabilities.
-This component owns **source acquisition and observation lineage**. The [stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) locates all public components and distinguishes implemented paths from specifications and scaffolds.
+This component owns **source acquisition and observation lineage**. The [stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) locates all public components and distinguishes implemented paths from specifications and scaffolds.
 
 ## Current boundary
 
@@ -61,7 +61,7 @@ flowchart TD
 The builder does not resolve the admission reference, validate covariance PSD,
 authenticate source bytes, or mint an execution or verification record.
 Sources: [`orchestrator.py`](../daf/orchestration/orchestrator.py) and
-[`bridge/instrumentation.py`](../bridge/instrumentation.py). [Diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
+[`bridge/instrumentation.py`](../bridge/instrumentation.py). [Diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## Interoperability
 
@@ -81,7 +81,7 @@ Private customer state, deployment configuration and calibration knowledge are o
 
 ## Read-only exchange path
 
-CIW's [instrument-exchange inspector](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/EXCHANGE.md)
+CIW's [instrument-exchange inspector](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/EXCHANGE.md)
 checks supported `notation.instrument.*.v1` acquisition/runtime artifacts with
 an explicitly pinned State Estimation Evaluation Testbed validator. It retains
 full or explicitly unknown covariance and reports content/reference checks.
