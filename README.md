@@ -2,11 +2,45 @@
 
 **Acquire source material while retaining provenance, extraction lineage and explicit missingness.**
 
-## Notation Systems and this instrument
+## Organization
+
+**Notation Systems Inc.** is the parent organization in the owner-declared
+parent/child company hierarchy. It is a scientific computing and systems
+engineering company developing computational instruments, software and
+interactive environments for understanding and building physical and virtual
+systems.
+
+Its development direction connects measurement, state estimation and sensor
+fusion, scientific modelling, simulation and execution, from materials and
+machines to interactive worlds. Each repository's implemented capabilities and
+qualification limits remain those documented for that component.
+
+| Activity area | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics, world building, interactive environments and gameplay simulation. |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication and production systems. |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials and simulation. |
+
+Data Intake is shared acquisition infrastructure across these companies.
+It retains source artifacts and extraction lineage through the existing
+source-specific interfaces and admission contracts.
+
+Evidence, operation, execution and verification identities remain separate.
+Game and simulation state do not acquire industrial evidence or canonical-state
+authority through shared tooling. Cross-company handoffs use explicit contracts
+and the existing admission, execution and release boundaries.
+
+Scientific and industrial applications require calibration, uncertainty,
+repeatability, validation and documented operating envelopes appropriate to the
+application. Simulation alone does not validate a physical model or authorize
+machinery control. Gaming prioritizes interaction, visual quality and play;
+reusable simulations do not make gameplay state scientific evidence.
+
+## Instrument role
 
 **Notation Systems develops evidence-backed industrial intelligence and computational instrumentation, connecting domain expertise, observations and declared models to bounded, inspectable work.** Its industrial domains remain **PAYLOAD** (organizations, facilities, materials, shipments and networks, including Caravan), **LANDSHARK** (land/site, ownership/use and spatial constraints), and **TRADEWIND** (contracts, prices and exposure). PayloadOS/ESM retain governed industrial evidence/state responsibilities; Dossier Services packages scoped service outputs.
 
-PPDA owns source acquisition and extraction lineage. [Notations Systems Terminal (NET)](https://github.com/giasonpooni/Notations-Systems-Terminal) coordinates investigations and typed operations without absorbing this implementation. Existing NET / `net` / `ciw`, `daf`, source policies and recorded pins remain intact. Cartesian Graphics is the firm's games, graphics, physics and simulation label; 1792 is the initial game-production reference workload. Manufacturing, robotics, materials/chemistry, GIS/remote sensing, DSP and analytics are engineering workload families, not completed-adapter claims or additional public product rooms.
+PPDA owns source acquisition and extraction lineage. [Notations Systems Terminal (NET)](https://github.com/atomtrapping/Notations-Systems-Terminal) coordinates investigations and typed operations without absorbing this implementation. Existing NET / `net` / `ciw`, `daf`, source policies and recorded pins remain intact. Notations Gaming is the firm's games, graphics, physics and simulation label; 1792 is the initial game-production reference workload. Manufacturing, robotics, materials/chemistry, GIS/remote sensing, DSP and analytics are engineering workload families, not completed-adapter claims or additional public product rooms.
 
 The intended expertise-amplification path is **expert input → retained capture → reviewed specification → typed work → observed execution → verification → authorized integration/release**. Keep observations, attributed claims, oral accounts, heuristics, interpretations and uncertainty distinct. Acquisition and extraction do not authenticate every claim or promote industrial canonical state. A game interpretation retains game-owned authority. General free-form capture, dependency-aware rebuilds and secured agent workers remain development targets; logical containers and MCP interfaces are not OS isolation. Specialist contracts, licences and the implementation limits below remain unchanged. Evaluate accepted useful work against human effort, cost, rework and domain-specific validation.
 
@@ -32,7 +66,7 @@ package imports, source pins, contracts and licensing terms are unchanged.
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
-[Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+[Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 **Acquire source material and produce observations while preserving source identity, extraction lineage, and explicit missingness.**
 
@@ -72,7 +106,7 @@ A failure can leave earlier items retained: this path does not promise a
 cross-object rollback. Source evidence, extraction products and the acquisition
 outcome remain distinct; none is a downstream canonical-state promotion.
 See [the component diagrams](docs/STACK_ROLE.md#retention-and-exchange-diagrams)
-and [Diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md).
+and [Diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## Implemented capabilities
 
@@ -112,13 +146,13 @@ are described in the [architecture reference](docs/ARCHITECTURE_RECONNAISSANCE.m
 | Component | Responsibility |
 | --- | --- |
 | **Data Intake / Provenance-Preserving Data Acquisition** | Acquire and retain source material; produce provenance-bearing observations. |
-| [State Ledger / Evidence and State Management](https://github.com/giasonpooni/Evidence-and-State-Management) | Retain and govern evidence, versioned state, admission, review, and release. |
-| [Scientific Computation Runtime](https://github.com/giasonpooni/Scientific-Computation-Runtime) | Specify, dispatch, and record declared scientific computations. |
-| [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) | Operate and inspect instruments through the existing sessions, adapters, and replay. |
-| [Frame Mapper / Geospatial Systems Compiler (GSC)](https://github.com/giasonpooni/Geospatial-Systems-Compiler) | Separately maintained browser presentation and visualization project, formerly Payload Terminal V0; inspection does not confer acquisition, admission, or execution authority. |
-| [Geospatial State Visualization](https://github.com/giasonpooni/Geospatial-State-Visualization) | Present geographic entities, routes, flows, and temporal states. |
-| [Estimator Bench / State Estimation Evaluation Testbed](https://github.com/giasonpooni/State-Estimation-Evaluation-Testbed) | Evaluate state reconstruction under declared observation degradation. |
-| [Constraint-Based State Reconciliation](https://github.com/giasonpooni/Constraint-Based-State-Reconciliation) | Reconcile estimates against declared constraints; specific methods and maturity belong to that repository. |
+| [State Ledger / Evidence and State Management](https://github.com/atomtrapping/Notations-State-Ledger) | Retain and govern evidence, versioned state, admission, review, and release. |
+| [Scientific Computation Runtime](https://github.com/atomtrapping/Notations-Compute-Runtime) | Specify, dispatch, and record declared scientific computations. |
+| [Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) | Operate and inspect instruments through the existing sessions, adapters, and replay. |
+| [Frame Mapper / Geospatial Systems Compiler (GSC)](https://github.com/atomtrapping/Notations-FrameMapper-RunTime) | Separately maintained browser presentation and visualization project, formerly Payload Terminal V0; inspection does not confer acquisition, admission, or execution authority. |
+| [Geospatial State Visualization](https://github.com/atomtrapping/Notations-Real-Time-Globe) | Present geographic entities, routes, flows, and temporal states. |
+| [Estimator Bench / State Estimation Evaluation Testbed](https://github.com/atomtrapping/Notations-Estimator-Bench) | Evaluate state reconstruction under declared observation degradation. |
+| [Constraint-Based State Reconciliation](https://github.com/atomtrapping/Constraint-Based-State-Reconciliation) | Reconcile estimates against declared constraints; specific methods and maturity belong to that repository. |
 
 This acquisition repository does not confer execution or state-promotion
 authority on an observation. Consumers must use explicit contracts to select,
@@ -148,8 +182,8 @@ Use Python 3.10 or newer. The vendored dependency is required for the tests and
 runtime imports:
 
 ```bash
-git clone --recurse-submodules https://github.com/giasonpooni/Provenance-Preserving-Data-Acquisition.git
-cd Provenance-Preserving-Data-Acquisition
+git clone --recurse-submodules https://github.com/atomtrapping/Notations-Data-Intake.git
+cd Notations-Data-Intake
 python3 -m pip install pytest mypy ruff pyyaml
 python3 -m pytest tests/ -q
 python3 -m mypy daf/ science/ boundary/ bridge/ epistemics/ session/ commerce/ tools/
